@@ -40,3 +40,11 @@ resource "aws_secretsmanager_secret" "runtime" {
   name       = "${var.project_name}/runtime"
   kms_key_id = aws_kms_key.sre.arn
 }
+
+resource "aws_budgets_budget" "sre_monthly" {
+  name         = "${var.project_name}-usd-25"
+  budget_type  = "COST"
+  limit_amount = "25"
+  limit_unit   = "USD"
+  time_unit    = "MONTHLY"
+}
